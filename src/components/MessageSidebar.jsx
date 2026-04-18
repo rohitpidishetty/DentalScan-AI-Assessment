@@ -93,19 +93,19 @@ export default function MessageSidebar({ threadId, userId }) {
           <div ref={chatHistory} className="message-list">
             {messages.map((msg) => (
               <div key={msg.id} className={`msg-bubble ${msg.sender}`}>
-              <p>{msg.content}</p>
-              <div className="flex justify-between items-center gap-2">
-                <p style={{ fontSize: "0.5rem" }}>
-                  {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </p>
-                
-                {msg.status && (
-                  <span className="text-[10px] italic opacity-70 animate-pulse">
-                    {msg.status}
-                  </span>
-                )}
+                <p>{msg.content}</p>
+                <div className="flex justify-between items-center gap-2">
+                  <p style={{ fontSize: "0.5rem" }}>
+                    {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+
+                  {msg.status && (
+                    <span className="text-[10px] italic opacity-70 animate-pulse">
+                      {msg.status}
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
             ))}
             <div ref={scrollRef} />
           </div>

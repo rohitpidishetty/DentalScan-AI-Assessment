@@ -30,6 +30,7 @@ export default function ScanningFlow() {
   const [feedbackMsg, setFeedbackMsg] = useState("Getting things ready !");
   const [isModelLoading, setIsModelLoading] = useState(true);
   const [submittable, setSubmittable] = useState(true);
+  const [clicked,setClicked] = useState(false);
 
   const VIEWS = [
     { label: "Front View", instruction: "Smile and look straight at the camera." },
@@ -162,6 +163,7 @@ export default function ScanningFlow() {
         setCurrentStep(0);
         console.error("Sync Error:", error);
     }
+       setClicked(false);
     
   }
 
@@ -222,8 +224,9 @@ export default function ScanningFlow() {
             <h3 className="text-2xl font-bold">Scanning Finished</h3>
             <p className="text-zinc-500 mt-2">All 5 views have been captured successfully.</p>
             {submittable && <button onClick={() => {
+              setClicked(true);
               uploadData(capturedImages);
-            }} className="mt-4 px-8 py-3 bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all rounded-xl font-semibold shadow-lg shadow-blue-500/20">Submit (5/5) photos</button>
+            }} className="mt-4 px-8 py-3 bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all rounded-xl font-semibold shadow-lg shadow-blue-500/20">{!clicked ? "Submit (5/5) photos" : "Submitting..."}</button>
           }
           </div>
         )}
