@@ -1,0 +1,113 @@
+.message {
+  position: fixed;
+  bottom: 0;
+  right: 2%;
+  width: 320px;
+  height: 60px;
+  background: rgba(23, 23, 23, 0.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  padding: 1.2rem;
+  z-index: 50;
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  color: white;
+}
+
+.message.maximize {
+  height: 500px;
+}
+
+.message header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.message header p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  width: 85%;
+  bottom: 0;
+}
+
+.send>input {
+  background: rgba(23, 23, 23, 0.8);
+  outline: none;
+  border: none;
+  color: lightgray;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 40px);
+  margin-top: 10px;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg-bubble {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.msg-bubble.patient {
+  align-self: flex-end;
+  background: #3b82f6;
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.msg-bubble.dentist {
+  align-self: flex-start;
+  background: #27272a;
+  color: #e4e4e7;
+  border-bottom-left-radius: 2px;
+}
+
+.send {
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.send>input {
+  flex: 1;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 20px;
+  padding: 8px 15px;
+  color: white;
+  outline: none;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto; 
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.message-list::-webkit-scrollbar {
+  display: none;
+}
