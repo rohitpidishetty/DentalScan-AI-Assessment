@@ -1,6 +1,5 @@
-# DentalScan AI - Engineering Challenge Starter Kit
-
-Welcome to the DentalScan Engineering Challenge! This repository is a "lite" version of our production environment. Your goal is to enhance this codebase according to the requirements in the [Assignment PDF](../docs/assignment.md).
+# Dental Scan AI
+Clone the repository git clone https://github.com/rohitpidishetty/DentalScan-AI-Assessment.git
 
 ## 🚀 Getting Started
 
@@ -16,29 +15,14 @@ Welcome to the DentalScan Engineering Challenge! This repository is a "lite" ver
    ```bash
    npm run dev
    ```
+4. **Run Database Server**:
+   ```bash
+   npx prisma studio
+   ```
+   
+Beyond the technical implementation, what I would like to highlight is my product-first approach to engineering.
+Throughout this challenge, I did not just focus on 'making it work', I focused on Clinical Data Integrity. I realized that a dental scan is only as good as the image quality, so I implemented strict Spatial Validation, that prevents the user from taking photos that are too far away or off-center. This ensures that the data reaching the dentist is actually usable for a diagnosis.
+Furthermore, I prioritized UX Resiliency. By using Optimistic UI for messaging and Non-blocking background processes for notifications, I’ve built a system that feels fast and reliable even on weak 4G/LTE connections.
 
-## 🦷 The Tasks
 
-### 1. Discovery (Explore First)
-Visit [https://www.dentalscan.us/](https://www.dentalscan.us/) to understand the core product. Experience how we take different angles of images and how they are processed.
 
-### 2. Frontend: Scan Enhancement
-Improve `src/components/ScanningFlow.tsx`. 
-- **Goal**: Implement a "Mouth Guide" overlay that helps users center their face correctly.
-- **Bonus**: Add real-time visual feedback based on the simulated `guardrail` state.
-
-### 3. Backend: Notifications
-Work on `src/app/api/notify/route.ts`.
-- **Goal**: Implement a trigger that records a `Notification` in the database when a scan is finalized.
-
-### 4. Full-Stack: Messaging
-Implement a messaging sidebar on the result page.
-- **Goal**: Allow clinicians and patients to communicate.
-- **Models**: See `prisma/schema.prisma` for `Thread` and `Message`.
-
-## 📝 Submission
-- Ensure your code is clean and modular.
-- Include a 2-minute Loom video demoing your changes.
-- Email your repo link to `rachana@dentalscan.us`.
-
-**Happy Coding!**
